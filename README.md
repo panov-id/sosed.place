@@ -5,6 +5,7 @@ SOSED — one of two faces of a hyperlocal neighbour network. Meet people in you
 
 - [`xor.ad`](https://github.com/panov-id/xor.ad) — the shared platform behind this frontend; full concept, architecture, and moderation policy live there.
 - [`neighbro.place`](https://github.com/panov-id/neighbro.place) — the sibling face, on the same backend.
+- The web face for both brands is built in [`xor.ad/web`](https://github.com/panov-id/xor.ad) on the shared `depth/core` (2026-09-26, in progress); the terminal client `depth` lives there too.
 
 ## Support
 
