@@ -6,3 +6,6 @@ __pycache__/
 
 # Rendered Instagram slides — rebuilt from social/ by social/render/run.sh
 social/out/
+
+# PDF exports of the design sources; the SVGs are the record (owner, 2026-10-09)
+design/*.pdf
