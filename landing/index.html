@@ -92,7 +92,7 @@
 .ui-button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-h); padding: 0 var(--s-4); border-radius: var(--r-2); font-size: 16px; font-weight: 600; }
 .ui-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 3px 3px 0 var(--shadow); }
 .ui-primary { box-shadow: none; }
-.ui-primary:disabled { background: var(--panel-2); border-color: var(--panel-2); color: var(--muted); box-shadow: none; opacity: 1; }
+.ui-primary:disabled, .ui-primary[aria-disabled="true"] { background: var(--panel-2); border-color: var(--panel-2); color: var(--muted); box-shadow: none; opacity: 1; }
 .ui-secondary { background: transparent; border-color: var(--border-control); color: var(--fg); }
 .ui-danger { background: transparent; border-color: var(--err); color: var(--err); }
 .ui-text { background: transparent; border-color: transparent; color: var(--accent-text); padding: 0; font-size: 14px; }
