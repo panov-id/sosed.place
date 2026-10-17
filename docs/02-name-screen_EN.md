@@ -41,7 +41,7 @@ begins.
   inactive.
 - **A language switcher** (moved here from the splash on 2026-08-28; an icon came
   back to the splash on 2026-09-10, the full list stayed here): taken from
-  the browser by default, but someone whose phone is in a language they do not read
+  the browser by default, but someone whose device is in a language they do not read
   has to be able to fix that before typing their own name.
 - A "next" button — an icon with no visible label; it has a worded name for a screen reader
   ("next"), rule 5 of the accessibility minimum (`xor.ad/docs/accessibility-and-i18n_EN.md`;
@@ -64,7 +64,7 @@ begins.
   screen had no such element at all: a person registered having accepted nothing.
   The **date and hash** of the accepted text are stored next to the identity —
   a row per each of the three documents in `legal_acceptances` (decided
-  2026-08-29, screen 15; the schema is in `xor.ad/docs/migrations-step1_EN.md`) — on a new revision the documents are shown
+  2026-08-29, screen 15) — on a new revision the documents are shown
   again, and "new" is decided by the hash rather than by the memory of whoever
   edited the file.
 - **The name is required.** It is published text: the other person sees it on the match card and in the chat — **and the age next to it** (said here 2026-09-17: the age is seen by whoever you talk to, not by the feed) — so the name goes through the same moderation queue as a phrase — but **at the first publication**, not here: until then it is visible to nobody (`00-mechanics_EN.md` §5).

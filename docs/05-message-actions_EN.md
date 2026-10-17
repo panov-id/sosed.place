@@ -25,7 +25,7 @@ The set of actions available on a message card in the feed: like, hide, block, r
 
   **The notifier does not pick a category — amended 2026-08-27, reversing the list of 2026-08-26.** "Rudeness, dangerous, explicit, spam" used to stand here, and it contradicted the legal spec (`xor.ad/docs/dsa/SPEC_EN.md` §3), which says plainly: any list would be incomplete, and a wrongly chosen category obstructs the review more than its absence does. This is not settled by taste: a report is an Article 16 notice, and the rules for accepting such notices live in the legal document.
 
-  **The report form explains how a report differs from hiding — decided 2026-08-28.** The form's first line: "this goes to a moderator; if you simply do not want to see it, hide it", with a button beside it that hides and closes the form. The explanation belongs **here rather than in the menu**: the menu stays three words long, and the talking-out-of-it happens at the step where a person has already chosen the loud action.
+  **The report form explains how a report differs from hiding — decided 2026-08-28.** The form's first line: "this goes to a person to read; if you simply do not want to see it, hide it", with a button beside it that hides and closes the form. The explanation belongs **here rather than in the menu**: the menu stays three words long, and the talking-out-of-it happens at the step where a person has already chosen the loud action.
 
   **A justification in the person's own words is mandatory.** Without it the form does not send: an empty notice creates no "actual knowledge" under Article 16(3) and gives nothing to work from. The cost is named: reporting takes a second longer than tapping a button.
 

@@ -48,8 +48,8 @@
   <g transform="translate(48,256)">
     <text x="0" y="0" class="brow">ДОКУМЕНТЫ</text>
     <rect x="0" y="14" width="390" height="844" rx="46" fill="#17130f" stroke="#3a2e20" stroke-width="1"/>
-    <clipPath id="screen51"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
-    <g clip-path="url(#screen51)">
+    <clipPath id="screen49"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
+    <g clip-path="url(#screen49)">
     <g transform="translate(8,22)">
       <rect x="0" y="0" width="374" height="828" rx="35" fill="#0d0b0a"/>
       <text x="187" y="30" class="mono" text-anchor="middle">9:41</text>
@@ -77,8 +77,8 @@
   <g transform="translate(48,1266)">
     <text x="0" y="0" class="brow">ДОКУМЕНТЫ</text>
     <rect x="0" y="14" width="390" height="844" rx="46" fill="#f5efe4" stroke="#221a12" stroke-width="1"/>
-    <clipPath id="screen52"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
-    <g clip-path="url(#screen52)">
+    <clipPath id="screen50"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
+    <g clip-path="url(#screen50)">
     <g transform="translate(8,22)">
       <rect x="0" y="0" width="374" height="828" rx="35" fill="#ece4d8"/>
       <text x="187" y="30" class="mono" text-anchor="middle">9:41</text>

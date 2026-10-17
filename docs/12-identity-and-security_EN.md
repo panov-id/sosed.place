@@ -22,7 +22,7 @@ Until today this screen did not exist **at all**, though the mechanics have
 required it since day one ("the PIN locks an open tab against whoever picked the
 device up", `00-mechanics_EN.md` §1) and the spec puts a mandatory text on it.
 Found by a review panel: someone building from this screen set would have drawn
-neither the input nor the warning, and ten taps into someone else's phone would
+neither the input nor the warning, and ten taps into someone else's device would
 have destroyed their correspondence silently.
 
 - **The lock closes on leaving the tab and after 5 minutes without a touch**
@@ -33,14 +33,13 @@ have destroyed their correspondence silently.
   another tab and back, and it is six digits again — and the mistakes go into the
   same counter of ten.
 - **The lock shows the PIN field and nothing else.** No name, no number of
-  conversations, no preview of the last line. Whoever picked the phone up off the
+  conversations, no preview of the last line. Whoever picked the device up off the
   table does not even learn the name — and the name is what neighbours find a
   person by in the feed (screen 6). The price is accepted: the owner cannot see
   whether anything new arrived until they enter six digits. There is deliberately
   no "something new" marker here (the "new" dot of screen 7 lives only behind the lock, 2026-09-17): it would give away the rhythm of someone's
-  conversations, the very metadata for which push was dropped (G8,
-  `xor.ad/docs/open-work_EN.md`).
-- **At a table the lock does not stop the move window — an exception to "the PIN field and nothing else"** (added 2026-09-15 from the screen-state matrix). The five minutes for a move (screen 19) run on behind the lock, so if the move at the table was yours at the moment of locking, the lock shows one line, "your move at the table" — no board, no table lines, no table name (screen 11, "The tab is locked"). The price is named: whoever picks up the phone learns that the owner is at a table and it is their move.
+  conversations, the very metadata for which push was dropped (G8).
+- **At a table the lock does not stop the move window — an exception to "the PIN field and nothing else"** (added 2026-09-15 from the screen-state matrix). The five minutes for a move (screen 19) run on behind the lock, so if the move at the table was yours at the moment of locking, the lock shows one line, "your move at the table" — no board, no table lines, no table name (screen 11, "The tab is locked"). The price is named: whoever picks up the device learns that the owner is at a table and it is their move.
 - **The PIN closes more than the history — decided 2026-09-15.** The identity's
   signing key and the conversations' wrapping key sit on the device **wrapped under
   the vault key**, which cannot be assembled without the PIN and the node's share; an
@@ -61,7 +60,7 @@ have destroyed their correspondence silently.
 - **From the sixth attempt there is a wait, and it grows (decided 2026-09-14).** The
   sixth after 30 seconds, the seventh after 2 minutes, the eighth after 10 minutes, the
   ninth after an hour, the tenth after 4 hours; the lock says when to try again. The
-  node holds it, not the tab: whoever picked the phone up off the table cannot lock access
+  node holds it, not the tab: whoever picked the device up off the table cannot lock access
   in a minute (`xor.ad/docs/chat_EN.md` §8.2). A correct PIN is not taken during the
   wait either; a wait you did not cause means someone else is using your session — the
   way out is the paper code.
@@ -161,6 +160,6 @@ have destroyed their correspondence silently.
   exact count by radius is an instrument for working out where an author stands. Here
   there is nothing and nobody to work out: a person is looking at **their own** device
   and their own conversations, and the only question they are answering is "is this
-  worth the room on my phone". A band of "a little / noticeable" does not answer it.
+  worth the room on my device". A band of "a little / noticeable" does not answer it.
 
 - **The line before the PIN on a transfer — the lens quorum's decision of 2026-09-18:** "A transfer cannot be undone — confirm with the PIN that it is you." The counter on the lock: after the seventh error "Attempts left: 3", after the eighth — an hour's wait and "2".

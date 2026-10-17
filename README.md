@@ -1,5 +1,5 @@
 # sosed.place
-SOSED — one of two faces of a hyperlocal neighbour network. Meet people in your building, office, or block by matching on shared vibes and interests, not endless swiping. When two neighbours click, a light live chat opens, and neighbours post free local offers. Frontend only — both faces share a single backend.
+SOSED — one of two faces of a hyperlocal neighbour network. Meet people in your building, office, or block by matching on shared vibes and interests, not endless swiping. When two neighbours click, a light live chat opens, and neighbours and local businesses post free local offers. Frontend only — both faces share a single backend.
 
 ## Links
 

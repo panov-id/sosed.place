@@ -19,7 +19,7 @@ Access to the Terms of Service, Privacy Policy, and Community Guidelines.
   new — the mark is local. The cost is named: after an identity moves to a new
   device there is no reading history there, and the note reappears on all three
   documents.
-- **A "contest a moderator's decision" link** (added 2026-08-29).
+- **A "contest a decision" link** (added 2026-08-29).
 - **Who the operator is and where to write** (added 2026-08-29): Evgenii Panov, brands PSYTICAN & PEJEDED, Limassol, Cyprus; support@sosed.place.
 
 ## Logic
@@ -53,4 +53,4 @@ Access to the Terms of Service, Privacy Policy, and Community Guidelines.
 - **Settled by drawing (2026-09-15).** **What the re-acceptance screen looks like** is not drawn (opened 2026-08-29). It is not screen 2: no name and no age, just the list of documents that changed and one checkbox.
 - ~~The corrected description of reporting exists in two languages only~~ — **written in all of them on 2026-08-28** by machine translation under the clause (above). A native speaker is still wanted, but now to **improve** the text rather than to fill a hole.
 - ~~Whether explicit agreement is required at registration~~ — **yes, a separate checkbox** on screen 2 (settled 2026-08-26). It is a contract, and the accepted revision is recorded with the identity; a line saying "by pressing, you accept" is weaker as evidence.
-- **The documents screen texts — the lens quorum's decision of 2026-09-18** (`xor.ad/docs/reviews/PANEL_2026-09-18_support-cluster.md`). The operator block heading — per the decision of 2026-08-29 (above), unchanged; the new-revision checkbox: "I accept the new revision of the listed documents"; the button: "accept", the reason for the inactive one: "the button becomes available after the tick". Open to the lawyer: "complain about a moderator's decision" promises an appeals body that does not exist (DSA art. 20) — the variant "contest the decision — write to us"; the clause on the effective version in `terms_EN.md`; the contact languages under the address.
+- **The documents screen texts — the lens quorum's decision of 2026-09-18**. The operator block heading — per the decision of 2026-08-29 (above), unchanged; the new-revision checkbox: "I accept the new revision of the listed documents"; the button: "accept", the reason for the inactive one: "the button becomes available after the tick". Open to the lawyer: "contest a decision" promises an appeals body that does not exist (DSA art. 20) — the variant "contest the decision — write to us"; the clause on the effective version in `terms_EN.md`; the contact languages under the address.

@@ -19,7 +19,7 @@ Read alongside:
 A person here is a **key pair created on the device**, plus an identifier the
 node mints at the end of signing up. The node keeps only the public half: it holds
 no password and no secret, so a leaked database cannot be used to impersonate
-anyone. No email, no phone, no password; there is nowhere to sign in because there
+anyone. No email, no device number, no password; there is nowhere to sign in because there
 is nowhere to sign out of.
 
 **A six-digit PIN is asked for right away, at signup.** It does two things: it
@@ -34,7 +34,7 @@ deferred PIN would mean keys lying on disk in the open (`xor.ad/docs/chat_EN.md`
 an identity **moves** — the previous device goes still, its conversations stay on
 disk, but no key opens them any more: the move burns the share (§9), and bringing
 the identity back does not bring them back. What
-does not happen is one identity living on a phone and a laptop at once: two
+does not happen is one identity living on two devices at once: two
 devices are two neighbours. That is deliberate, because the key of each chat lives
 on the device and cannot be handed to all of them at once.
 
@@ -256,8 +256,7 @@ costs nothing, the text is edited and sent again.
 checking — phrases, table lines and applications, a name change, an offer like while the name is not accepted, a hangman word (the word added 2026-09-15, screen 18; clarified
 2026-09-14); each further refusal in the same hour — another 15 minutes; the
 feed, likes on phrases and chats keep working, and that is said plainly, or a silent refusal
-of everything reads as a ban. The wording is written:
-`xor.ad/docs/refusal-wordings_EN.md` §4.
+of everything reads as a ban. The wording is written.
 
 **Within an hour, not "in a row" — sharpened 2026-09-07 after a review panel.**
 "In a row" means any successful publication resets the run, and the limit is then
@@ -528,7 +527,7 @@ fingerprint, and that is the truth.
 
 ---
 
-**A poster point (QR) — the owner's decision of 2026-09-18.** The poster's link carries a 1 km grid cell (the one the node delivers in the feed anyway), the wave's word and the language — no coordinates, no poster number, nothing that would glue the people of one bus stop together. Screen 2 offers to accept the point ("a point from a poster: <district>, roughly") or to adjust it on the diagram; once accepted it counts as placed by hand. The viewing circle of such a point is 5 km, as for an approximate one; **the phrase's default zone is 1 km, not 300 m**, until the person moves the point themselves: otherwise a 300 m cell at a poster on an entrance would name the entrance. For someone already registered the point does not move by itself — a line above the feed says "a poster from <district> — move the point there?". The study and the risks — `xor.ad/docs/reviews/NIGHT_2026-09-18_marketing-posters.md`.
+**A poster point (QR) — the owner's decision of 2026-09-18.** The poster's link carries a 1 km grid cell (the one the node delivers in the feed anyway), the wave's word and the language — no coordinates, no poster number, nothing that would glue the people of one bus stop together. Screen 2 offers to accept the point ("a point from a poster: <district>, roughly") or to adjust it on the diagram; once accepted it counts as placed by hand. The viewing circle of such a point is 5 km, as for an approximate one; **the phrase's default zone is 1 km, not 300 m**, until the person moves the point themselves: otherwise a 300 m cell at a poster on an entrance would name the entrance. For someone already registered the point does not move by itself — a line above the feed says "a poster from <district> — move the point there?".
 
 **A place QR — the owner's decision of 2026-09-19.** Any neighbour can make such a link in the app, at any of the five zone steps: `#p=<cell>&s=<step>` in the fragment, which never goes to a server. The node knows nothing about the QR; a point accepted from it is manual, and a new phrase's default zone is the larger of the QR's step and 300 m until the point is moved. Screen 26 (`26-place-qr_EN.md`).
 
@@ -693,10 +692,9 @@ message no longer exists (`xor.ad/docs/dsa/SPEC_EN.md` §4).
 
 ### Open
 
-- ~~The wording of the refusals is unwritten~~ — written on 2026-08-28,
-  `xor.ad/docs/refusal-wordings_EN.md`: six sections, a text for every class. §10
-  of this same file has known that since that day, while the question stood here
-  for another ten (removed 2026-09-07).
+- ~~The wording of the refusals is unwritten~~ — written on 2026-08-28: six
+  sections, a text for every class. §10 of this same file has known that since
+  that day, while the question stood here for another ten (removed 2026-09-07).
 - **There is no appeal against an automatic refusal, and since 2026-09-10 the terms say so.** They used to promise "write to support and a person will look again" — a single promise for two different decisions, and therefore untrue for one of them: a decision **on a report** may be automatic (the threshold, a link going dark) or taken by a person, and a person looks at it again on a reply (edited 2026-09-14: "is taken by a person" [retired]); a refusal **before publication** is taken by a model, and there is nobody to appeal to. The document now distinguishes the two instead of covering both with one sentence.
 - **There is no appeal** — settled. A refusal is final; the text is edited and
   sent again. The price is measured and stated plainly: about 7% of ordinary
@@ -903,7 +901,7 @@ them**.
 **Up to three languages may be chosen.** The default comes from the browser —
 `navigator.languages`, a value from the narrow set in §1, so there is nothing to ask
 separately — but the person edits the list themselves. The automatic guess knows the language
-of the system, not the language someone writes in: the phone is in English, they write in
+of the system, not the language someone writes in: the device is in English, they write in
 Russian.
 
 Three, rather than one or all: in Cyprus the real set is Greek, English and Russian — exactly
@@ -931,7 +929,7 @@ short "ok" or "👍" has no language, and the language filter does not hide it.
 
 **Interface language and feed language are different things.** The first decides
 what the labels say; the second decides whose messages are shown. Someone who
-reads Greek but keeps their phone in English should not lose their neighbours
+reads Greek but keeps their device in English should not lose their neighbours
 over it.
 
 **The language filter does not hide an offer.** Neighbourhood offers are shown whatever the
@@ -977,7 +975,7 @@ opposite end of the line and the phrase reads as broken.
   — it is needed and it exists: "the default comes from the browser, **but the
   person edits the list themselves**", up to three languages. Written in the first
   paragraph of this same section, together with the very argument the question was
-  asked for: the phone is in English, they write in Russian (removed 2026-09-07).
+  asked for: the device is in English, they write in Russian (removed 2026-09-07).
 - ~~What to do when detection is unsure: a short "ok" or "👍" has no language at
   all~~ — **shown to everyone, the language filter does not hide it** (decided
   2026-09-15, above).
@@ -1021,7 +1019,7 @@ erase nothing themselves. When the leader closes, the next tab takes the lock.
 
 **The feed does not settle on the device.** It arrives from the server and lives
 in the tab's memory. Otherwise someone else's message would outlive its 4:20 on
-my phone — and that is precisely the promise the product makes to its author.
+my device — and that is precisely the promise the product makes to its author.
 
 **Clearing the browser takes the identity away — unless the paper code was kept
 (edited 2026-08-31).** [retired] This used to read "destroys it for good; there is
@@ -1067,7 +1065,7 @@ not for whoever changed their mind.
   and the paper code puts out the **network** half: a transfer freezes the
   previous session. It puts out no part of the local half: the vault share
   belongs to the device, and no file anywhere says that moving an identity burns
-  the previous device's share. So after the move the old phone goes on decrypting,
+  the previous device's share. So after the move the old device goes on decrypting,
   with its own PIN, the conversations gathered on it. The control that is missing
   is **revoking the share**, not ending a session: the node knows the share and
   can delete it (sharpened 2026-09-07 after a review panel).
@@ -1113,7 +1111,7 @@ of the product reads as a malfunction.
 ### Open
 
 - ~~Whether a moderation refusal can be appealed~~ — **there is no appeal** (settled in §5); the text is edited and sent again. The question stood open next to its answer in the neighbouring section (removed 2026-08-28).
-- ~~The exact wordings~~ — written on 2026-08-28: `xor.ad/docs/refusal-wordings_EN.md`. Only the rule still belongs here.
+- ~~The exact wordings~~ — written on 2026-08-28. Only the rule still belongs here.
 - ~~How specific the moderation cause is~~ — **the class only, with no pointer at the word** (decided 2026-08-28). Highlighting the fragment is a literal instruction for going around the filter, and there is no appeal; the price is accepted and named: seven phrases in a hundred are blocked for nothing and their authors will not learn what to change.
 
 

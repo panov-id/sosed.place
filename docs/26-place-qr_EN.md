@@ -42,7 +42,7 @@ The entry is the line "QR of this place" in the feed filter panel (screen 3), un
 A sheet over the feed, not a line: moving the point by a QR is done on purpose.
 
 - **Text:** "Place QR: Plaka, Athens · 300 m. Put your point here?" Two buttons: "put it here" and "not now".
-- **Farther than 25 km from the approximate point** — the sheet says "this QR is N km from you" and carries no "put it here" button, as with a poster (`xor.ad/docs/reviews/NIGHT_2026-09-18_marketing-posters.md` §3.3): a batch of QRs across a city pointing at one cell will not move other people's feeds there.
+- **Farther than 25 km from the approximate point** — the sheet says "this QR is N km from you" and carries no "put it here" button, as with a poster: a batch of QRs across a city pointing at one cell will not move other people's feeds there.
 - **"put it here"** — the feed point moves to the centre of the cell and becomes manual (`00-mechanics_EN.md` §4, "How the point lives between visits"): it stays on the device until changed. **The view radius does not change** — it is the reader's handle, and the QR does not touch it.
 - **"not now"** — nothing changes, the sheet goes.
 - **The fragment is removed from the address whatever the outcome**, as soon as the sheet has shown: the link does not stay in the tab's history and does not travel on if the address is copied.

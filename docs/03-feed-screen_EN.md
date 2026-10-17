@@ -36,8 +36,7 @@ The application's main screen. Short messages from people nearby, **the newest o
 
 ## Wide screen (decided 2026-09-15)
 
-From a window width of 900 px the app lays out in columns after the July prototype
-(`xor.ad/docs/app-prototype-spec_EN.md` §6.1), and each scrolls on its own. **The third column
+From a window width of 900 px the app lays out in columns after the July prototype, and each scrolls on its own. **The third column
 appears only when a conversation is open** (clarified 2026-09-15 after the review panel):
 three columns at once left the feed two hundred pixels at 900 px.
 

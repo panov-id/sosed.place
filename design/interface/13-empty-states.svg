@@ -48,8 +48,8 @@
   <g transform="translate(48,256)">
     <text x="0" y="0" class="brow">КВОТА ИСЧЕРПАНА</text>
     <rect x="0" y="14" width="390" height="844" rx="46" fill="#17130f" stroke="#3a2e20" stroke-width="1"/>
-    <clipPath id="screen43"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
-    <g clip-path="url(#screen43)">
+    <clipPath id="screen41"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
+    <g clip-path="url(#screen41)">
     <g transform="translate(8,22)">
       <rect x="0" y="0" width="374" height="828" rx="35" fill="#0d0b0a"/>
       <text x="187" y="30" class="mono" text-anchor="middle">9:41</text>
@@ -72,8 +72,8 @@
   <g transform="translate(525,256)">
     <text x="0" y="0" class="brow">НИКОГО РЯДОМ</text>
     <rect x="0" y="14" width="390" height="844" rx="46" fill="#17130f" stroke="#3a2e20" stroke-width="1"/>
-    <clipPath id="screen44"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
-    <g clip-path="url(#screen44)">
+    <clipPath id="screen42"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
+    <g clip-path="url(#screen42)">
     <g transform="translate(8,22)">
       <rect x="0" y="0" width="374" height="828" rx="35" fill="#0d0b0a"/>
       <text x="187" y="30" class="mono" text-anchor="middle">9:41</text>
@@ -96,8 +96,8 @@
   <g transform="translate(1002,256)">
     <text x="0" y="0" class="brow">НЕТ ГЕОПОЗИЦИИ</text>
     <rect x="0" y="14" width="390" height="844" rx="46" fill="#17130f" stroke="#3a2e20" stroke-width="1"/>
-    <clipPath id="screen45"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
-    <g clip-path="url(#screen45)">
+    <clipPath id="screen43"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
+    <g clip-path="url(#screen43)">
     <g transform="translate(8,22)">
       <rect x="0" y="0" width="374" height="828" rx="35" fill="#0d0b0a"/>
       <text x="187" y="30" class="mono" text-anchor="middle">9:41</text>
@@ -126,8 +126,8 @@
   <g transform="translate(48,1266)">
     <text x="0" y="0" class="brow">КВОТА ИСЧЕРПАНА</text>
     <rect x="0" y="14" width="390" height="844" rx="46" fill="#f5efe4" stroke="#221a12" stroke-width="1"/>
-    <clipPath id="screen46"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
-    <g clip-path="url(#screen46)">
+    <clipPath id="screen44"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
+    <g clip-path="url(#screen44)">
     <g transform="translate(8,22)">
       <rect x="0" y="0" width="374" height="828" rx="35" fill="#ece4d8"/>
       <text x="187" y="30" class="mono" text-anchor="middle">9:41</text>
@@ -150,8 +150,8 @@
   <g transform="translate(525,1266)">
     <text x="0" y="0" class="brow">НИКОГО РЯДОМ</text>
     <rect x="0" y="14" width="390" height="844" rx="46" fill="#f5efe4" stroke="#221a12" stroke-width="1"/>
-    <clipPath id="screen47"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
-    <g clip-path="url(#screen47)">
+    <clipPath id="screen45"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
+    <g clip-path="url(#screen45)">
     <g transform="translate(8,22)">
       <rect x="0" y="0" width="374" height="828" rx="35" fill="#ece4d8"/>
       <text x="187" y="30" class="mono" text-anchor="middle">9:41</text>
@@ -174,8 +174,8 @@
   <g transform="translate(1002,1266)">
     <text x="0" y="0" class="brow">НЕТ ГЕОПОЗИЦИИ</text>
     <rect x="0" y="14" width="390" height="844" rx="46" fill="#f5efe4" stroke="#221a12" stroke-width="1"/>
-    <clipPath id="screen48"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
-    <g clip-path="url(#screen48)">
+    <clipPath id="screen46"><rect x="8" y="22" width="374" height="828" rx="35"/></clipPath>
+    <g clip-path="url(#screen46)">
     <g transform="translate(8,22)">
       <rect x="0" y="0" width="374" height="828" rx="35" fill="#ece4d8"/>
       <text x="187" y="30" class="mono" text-anchor="middle">9:41</text>

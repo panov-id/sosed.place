@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Move the identity to another device **or raise it from the paper code** (decided 2026-08-29: the splash sends both kinds of person here, and separating them across screens would ask a person to choose before they understand the difference). The screen was rewritten on 2026-08-26: it used to hold a list of one identity's devices and a way to connect a second. There are no parallel devices — **an identity has exactly one live session** (`00-mechanics_EN.md` §1), and what remains is a move, not a fleet.
+Move the identity to another device **or raise it from the paper code** (decided 2026-08-29: the splash sends both kinds of person here, and separating them across screens would ask a person to choose before they understand the difference). The screen was rewritten on 2026-08-26: it used to hold a list of one identity's devices and a way to connect a second. There are no parallel devices — **an identity has exactly one live session** (`00-mechanics_EN.md` §1), and what remains is a move, not a fleet. The moment the identity is brought up on the new device the old one stops working; two devices never work at the same time, and there is no list of devices and no way to connect a second one.
 
 ## Screen elements
 
@@ -58,7 +58,7 @@ Move the identity to another device **or raise it from the paper code** (decided
 - **The key does not pass through us here either:** stretching the code yields two halves — one by which the node **finds** the invitation, the other that **unwraps** the envelope, and the second never leaves for the server. The node sees a `lookup_id` and two opaque envelopes (§8.2).
 - The new device asks for **its own PIN**: the vault share belongs to a device, not to an identity.
 - Once the move happens, **the previous device goes still immediately**: its signature is no longer accepted and it receives no new messages, not even in open conversations.
-- **The disk is not wiped, but the key to it is gone — rewritten 2026-09-11.** This used to read "if the identity is brought back the conversations come back with it". True, and dangerous: nothing put out the previous device's vault share, so after a move the old phone kept reading everything it had accumulated with its own PIN — including in the hands of whoever found it. Now **any move of an identity burns the previous device's share**, recovery by paper code and voluntary transfer alike. The local database stays on the disk, encrypted and unreadable for good. The cost is accepted and it is real: move to a laptop for an evening and come back, and the history on the phone is dead.
+- **The disk is not wiped, but the key to it is gone — rewritten 2026-09-11.** This used to read "if the identity is brought back the conversations come back with it". True, and dangerous: nothing put out the previous device's vault share, so after a move the old device kept reading everything it had accumulated with its own PIN — including in the hands of whoever found it. Now **any move of an identity burns the previous device's share**, recovery by paper code and voluntary transfer alike. The local database stays on the disk, encrypted and unreadable for good. The cost is accepted and it is real: move to a laptop for an evening and come back, and the history on the device is dead.
 - **On the new device the conversations are the same and the history is empty**: the messages are not in the node's database, so there is nothing to download. Older conversations stay silent there until the chat key is reissued (`xor.ad/docs/chat_EN.md` §8.13).
 - **Confirmation on the old device is mandatory.** Before the identity leaves, it shows two lines — how the new device named itself and when — and waits for "it's me". **The network line was removed on 2026-08-29**, and the price is recorded in the spec: it was the only verifiable signal here, while the device label is sent by the same side that is asking for the move. Without it no move happens (§14 of the spec). Honestly about the limit: if somebody was talked into pressing, this will not save them; the step gives a pause and a fact.
 - **A 4-character check string — decided 2026-09-15.** The new device shows it after the code is entered, the old one in the confirmation dialog above the two lines, and the question there is not "is this you?" but **"does it match the new device's screen?"**. The string is computed from the new device's public keys, so a stranger's device shows a different one: it is a verifiable signal in place of the removed network line, and the owner compares it by eye rather than trusting a label.
@@ -77,7 +77,7 @@ Move the identity to another device **or raise it from the paper code** (decided
   There is nothing to try the number against today, and the choice is between two
   different troubles: a long lifetime is a long window in which a code read over
   your shoulder still works; a short one strands whoever got distracted on the way
-  to the second device. The button removes the second trouble without creating the
+  to the new device. The button removes the second trouble without creating the
   first: it **issues a new code and puts out the old one** rather than extending it.
   The price is named: one more button on the screen and one more branch in the
   transfer flow.

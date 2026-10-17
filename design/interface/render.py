@@ -957,32 +957,39 @@ def s16(b):
                "When the reward lands is undecided: at signup, or on some condition.")])
 
 def s17(b):
+    # Owner 13.10.2026: eight standard reactions, IN the alpha, free, the same meaning in both
+    # brands; one tap sends one in a talk or at a table. The glyphs are the ones the xor.ad kit
+    # draws (scripts/design/adaptive-sheets.py, STICKERS) — a second copy, by hand.
+    G = [("привет", "hi", '<path d="M8 13 V6 A1.5 1.5 0 0 1 11 6 V12 M11 11 V4.5 A1.5 1.5 0 0 1 14 4.5 V12 M14 11 V6 A1.5 1.5 0 0 1 17 6 V14 C17 18 15 21 11 21 C8 21 6 19 4.5 16 L3.5 13 A1.4 1.4 0 0 1 6 12 L8 15"/><path d="M19.5 3.5 L21 2.5 M20 7.5 H22"/>'),
+         ("спасибо", "thanks", '<path d="M12 11 C9.5 9.3 8 8 8 6.3 A2 2 0 0 1 12 5.3 A2 2 0 0 1 16 6.3 C16 8 14.5 9.3 12 11 Z"/><path d="M2.5 14 H6.5 V21 H2.5 M6.5 15 L10 14 H14 A1.6 1.6 0 0 1 14 17.2 H10.5 M14 17.2 L19 14.8 A1.6 1.6 0 0 1 21 17.3 L15 21 H6.5"/>'),
+         ("договорились", "deal", '<path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/>'),
+         ("ого", "wow", '<circle cx="12" cy="12" r="8.5"/><path d="M9 9.5 V10.2 M15 9.5 V10.2 M7.5 6.8 L10 6 M16.5 6.8 L14 6"/><circle cx="12" cy="15.2" r="2.3"/>'),
+         ("на кофе?", "coffee?", '<path d="M5 10 H16 V14.5 A4.5 4.5 0 0 1 11.5 19 H9.5 A4.5 4.5 0 0 1 5 14.5 Z"/><path d="M16 11 H17.5 A2 2 0 0 1 17.5 15 H16 M3.5 21.5 H18.5 M8.5 3 C7.5 4.5 9.5 5.5 8.5 7.5 M12.5 3 C11.5 4.5 13.5 5.5 12.5 7.5"/>'),
+         ("хороший ход", "good move", '<circle cx="11" cy="6.8" r="2.8"/><path d="M8 11 H14 M9 11 L8 16.5 H14 L13 11 M6 20.5 H16 M7 16.5 H15 V20.5 H7 Z M19.5 3 V7 M17.5 5 H21.5"/>'),
+         ("реванш", "rematch", '<path d="M5 11 A7 7 0 0 1 17.5 7 M17.5 7 V3 M17.5 7 H13.5 M19 13 A7 7 0 0 1 6.5 17 M6.5 17 V21 M6.5 17 H10.5"/>'),
+         ("сдаюсь", "I give up", '<path d="M6 21.5 V3"/><path d="M6 4.5 C9 3 11 6 14 4.5 C16 3.5 17.5 4 19 4.5 V12.5 C17.5 12 16 11.5 14 12.5 C11 14 9 11 6 12.5 Z"/>')]
+    tilt = (-4, 3, -5, 4, -3, 5, -4, 3) if b["key"] == "neighbro" else (0,) * 8
     body = [
         text(187, 30, "9:41", "mono", anchor="middle"),
-        *header(b, L(b, "стикеры", "stickers"), L(b, "баланс: 40", "balance: 40"), False),
+        *header(b, L(b, "стикеры", "stickers"), L(b, "в разговоре и за столом", "in a talk and at a table"), False),
     ]
-    for r in range(3):
-        for c in range(3):
-            x, y = 16 + c * 116, 140 + r * 116
-            body += [rect(x, y, 100, 100, b["panel2"], b["border"], 16),
-                     circle(x + 50, y + 42, 22, b["accent"], None, 0.25 + 0.12 * ((r + c) % 4)),
-                     text(x + 50, y + 86, L(b, f"{4 + r * 3 + c} ⌁", f"{4 + r * 3 + c} ⌁"),
-                          "mono", anchor="middle")]
-    body += [
-        *button(b, 700, L(b, "Купить за 6", "Buy for 6")),
-    ]
+    for i, (ru, en, path) in enumerate(G):
+        r, c = divmod(i, 4)
+        x, y = 16 + c * 87, 150 + r * 132
+        cx, cy = x + 40, y + 40
+        body += [f'<g transform="rotate({tilt[i]} {cx} {cy})">',
+                 rect(x + 6, y + 6, 68, 68, b["accent"], b["fg"], b["radius"], sw=max(2, b["bw"] * 2)),
+                 f'<g transform="translate({cx - 21} {cy - 21}) scale(1.75)" fill="none" stroke="{b["ink"]}" '
+                 f'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">{path}</g></g>',
+                 text(cx, y + 104, L(b, ru, en), "small", anchor="middle", size=12)]
     return (L(b, "стикеры", "stickers"),
-            L(b, "За пределами альфы. Фиксированный каталог из админ-панели, покупка за внутренний баланс.",
-              "Beyond the alpha. A fixed catalogue kept from the admin panel, bought with the in-app balance."),
-            [(L(b, "КАТАЛОГ", "CATALOGUE"), body, None)],
-            [L(b, "Три вопроса описание оставляет открытыми.",
-               "Three questions the description leaves open."),
-             L(b, "Откуда открывается каталог — не определено.",
-               "Where the catalogue opens from is undecided."),
-             L(b, "Цены не определены — числа на чертеже условны.",
-               "Prices are undecided — the numbers here are stand-ins."),
-             L(b, "Сколько стикеров помещается в одно сообщение — не определено.",
-               "How many stickers fit in one message is undecided.")])
+            L(b, "В альфе. Восемь стандартных реакций, бесплатно; одно касание отправляет стикер в разговор или за стол.",
+              "In the alpha. Eight standard reactions, free; one tap sends one into a talk or to a table."),
+            [(L(b, "НАБОР", "THE SET"), body, None)],
+            [L(b, "Набор закрыт: восемь, одинаковые по смыслу в обоих брендах.",
+               "The set is closed: eight, the same meaning in both brands."),
+             L(b, "Рисунок по бренду — в ките xor.ad (adaptive-*-stickers.svg).",
+               "The drawing per brand lives in the xor.ad kit (adaptive-*-stickers.svg).")])
 
 
 def s_feed_states(b):
@@ -1135,12 +1142,10 @@ SCREENS = [
     (8, "chat-screen", "08-chat-screen_RU.md", s08),
     (9, "my-messages", "09-my-messages_RU.md", s09),
     (10, "settings", "10-settings-screen_RU.md", s10),
-    (11, "nsfw-consent", "11-nsfw-consent_RU.md", s11),
     (12, "share-link", "12-share-link-in-chat_RU.md", s12),
     (13, "empty-states", "13-empty-and-edge-states_RU.md", s13),
     (14, "support", "14-support_RU.md", s14),
     (15, "legal", "15-legal-documents_RU.md", s15),
-    (16, "referral", "16-referral_RU.md", s16),
     (17, "stickers", "17-stickers_RU.md", s17),
 ]
 

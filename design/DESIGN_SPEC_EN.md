@@ -47,7 +47,7 @@ Scale:
 - `.wrap` — max-width `1180px`, padding `0 24px` (`0 18px` at ≤560px).
 - Sections: `padding: clamp(58px, 9vw, 112px) 0`, separated by a top `1px` border.
 - Eyebrow → heading: `margin-bottom .7rem` (tight).
-- Radii: cards `16px`, buttons/input `12px`, phone `46px` / screen `35px`, avatar/“+” `50%`.
+- Radii: cards `16px`, buttons/input `12px`, device frame `46px` / screen `35px`, avatar/“+” `50%`.
 
 ## 4. Elements
 
@@ -77,8 +77,8 @@ Scale:
 
 ## 6. Device: portrait and landscape
 
-- **Portrait** — phone `9/19.3`, bezel `#0a0908`, top notch. Two screens: **feed** (card + “–/+” buttons + swipe hint) and **chat** (see §5).
-- **Landscape** — phone `19.5/9`, side notch. Two-pane: left **inbox** (thread list with previews and timers, active one accent-tinted), right **open chat**. On narrow screens (`≤520px`) the panes stack into a column.
+- **Portrait** — device `9/19.3`, bezel `#0a0908`, top notch. Two screens: **feed** (card + “–/+” buttons + swipe hint) and **chat** (see §5).
+- **Landscape** — device `19.5/9`, side notch. Two-pane: left **inbox** (thread list with previews and timers, active one accent-tinted), right **open chat**. On narrow screens (`≤520px`) the panes stack into a column.
 
 ## 7. Motion & accessibility
 

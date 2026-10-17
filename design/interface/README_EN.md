@@ -13,8 +13,9 @@ landing serves, not a copy of it.
 | Sheet | What it shows |
 |---|---|
 | [`foundations.svg`](./foundations.svg) | both themes with their contrast counted, the six accents, the type scale, controls, a feed card, chat bubbles |
-| [`03-feed.svg`](./03-feed.svg) | the neighbourhood feed: phone at 390×844 and a wide screen |
+| [`03-feed.svg`](./03-feed.svg) | the neighbourhood feed: device at 390×844 and a wide screen |
 | `01`…`17` | the rest of the screens from [`../../docs/`](../../docs/), one sheet each |
+| [`17-stickers.svg`](./17-stickers.svg) | screen 16: the small fixed set of standard reaction stickers, tapped in a conversation and at a table (in the alpha) |
 | [`03-feed-shape.svg`](./03-feed-shape.svg) | how this product's shape differs from its brother's: one column, a round button over the feed, a rule down what is new |
 
 ## The hand
@@ -27,12 +28,12 @@ carries twenty radius declarations and exactly two hard shadows.
 |---|---|
 | radius | **16px** on cards and bubbles |
 | border | **1px** |
-| depth | none — the phone's shadow is ambient, `0 36px 74px` |
+| depth | none — the device frame's shadow is ambient, `0 36px 74px` |
 | bubble tail | **one corner tightened to 5px**, the bottom one on the speaker's side |
 | outgoing | filled with the accent |
 | avatar | **a circle**, accent-filled |
 | chosen | a **12% wash of the accent**, not a ring |
-| phone | 46 / 35 |
+| device frame | 46 / 35 |
 
 A dashed accent frame appears **exactly once** — the "why you matched" footnote at
 the head of a chat. Nothing else on the property is dashed, so it reads as a

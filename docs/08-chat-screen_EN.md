@@ -8,6 +8,7 @@ A private conversation between two people, opened after both accepted the match 
 
 - The header: the peer's **name and age**, and a **key-comparison mark** beside the name (added 2026-08-28). The mark exists because a guarantee nobody knows about works only on paper — and this one closes the single hole in the encryption: us substituting a key. Tapping the mark or the name opens the **safety code** — a string derived from both identities' long-term keys (`xor.ad/docs/chat_EN.md` §8.13), with an explanation of what it is for.
 - The line of replies — short messages back and forth.
+- **Stickers (screen 16, in the alpha).** A button beside the input opens a small fixed set of standard stickers; a tap sends one as a reaction, instead of text.
 - **A "…" menu on the other person's line — added 2026-09-11.** Two actions: **block**
   and **report**. Screen 6 promised exactly this ("block them and report it"), while the
   conversation had no menu, no button and no route — the same class of gap fixed for the
@@ -87,7 +88,7 @@ A private conversation between two people, opened after both accepted the match 
     code `4002`). Reconnecting is pointless: the conversation closes and the
     person is told the identity now lives on another device. The vault key is
     dropped from the tab's memory and the database is closed (clarified
-    2026-09-14): otherwise an open tab on a lost phone would keep reading the
+    2026-09-14): otherwise an open tab on a lost device would keep reading the
     history with a key derived earlier.
   - **The conversation ended** (code `4003`) — not a connection error but the
     tombstone described above. What was typed stays in the closed field until "close" is touched — the person sees what is being lost (the lens quorum's decision of 2026-09-18).
