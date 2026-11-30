@@ -178,6 +178,15 @@
   // from the person reporting, and nobody would guess that. The note appears
   // with the choice rather than sitting there always — a warning shown to
   // everyone about a case that applies to one in four is a warning nobody reads.
+  // Opened from the card of an app (?kind=offer&id=...): the kind only from the list, the values only through .value.
+  (function () {
+    var asked = new URLSearchParams(location.search);
+    var select = document.getElementById("kind");
+    var wanted = asked.get("kind");
+    if (wanted && Array.prototype.some.call(select.options, function (o) { return o.value === wanted; })) select.value = wanted;
+    var target = asked.get("id");
+    if (target) document.getElementById("targetId").value = target.slice(0, 200);
+  })();
   (function () {
     var kind = document.getElementById("kind");
     var note = document.getElementById("chatNote");
@@ -248,8 +257,11 @@
       })
       .then(function (out) {
         if (!out.ok) {
-          show("The report was not accepted: " + (out.data && out.data.error ? out.data.error : "unknown error") +
-               ". You can also write to <a href=\"mailto:support@sosed.place\">support@sosed.place</a> — that address works too.", true);
+          // the node's refusal is a line or { code, message } (relay identity_guard.ts refuse): text only, never as HTML
+          var refused = out.data && out.data.error;
+          var why = typeof refused === "string" ? refused : (refused && (refused.message || refused.code)) || "unknown error";
+          show("The report was not accepted: <span id=\"refused\"></span>. You can also write to <a href=\"mailto:support@sosed.place\">support@sosed.place</a> — that address works too.", true);
+          document.getElementById("refused").textContent = String(why);
           return;
         }
         var reference = out.data && out.data.id ? String(out.data.id).slice(0, 8) : "—";
