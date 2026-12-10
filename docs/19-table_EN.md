@@ -32,7 +32,7 @@ A table is a shared board several neighbours sit around. The screen was created 
 - **A table lives from its last move — on one span shared by everyone** (clarified 2026-08-27). A move or a line from any sitter pushes it alike. This differs from a conversation, where each side has its own count: there two people are involved, while here the company changes, and a separate count would mean the table exists in different states for those sitting at it. When they leave it disappears with the board and everything said at it.
 - **A table with one sitter is a normal state** (settled 2026-08-27): it is visible in the feed, people can pull up a chair, and that person is precisely waiting for company. It disappears on the same silence span. **The last one stood up — the table is closed (the owner's decision of 2026-09-18):** `leave_table` sets `closed_at`, and there is no empty table of one's own; whoever set it and stood up for a minute sets a new one. [retired] This said "closing it when the last guest stands up would take the table away from whoever set it up" — it contradicted canon §6.1.
 - **The node sees the speech and the board at a table — said plainly (2026-08-27).** The conversation key is derived for two and does not work here, while the lines are public and go through moderation — there is nothing to check in ciphertext. End-to-end encryption (`xor.ad/docs/chat_EN.md` §8.13) is about a conversation between two and does not extend to a table. This has to be on the screen: someone who read about encryption in a conversation will carry the expectation over.
-- **The table's texts — the lens quorum's decision of 2026-09-18.** The line about the node: "there is no encryption at a table: the node sees the speech, the board and the stickers"; the moment of sitting down: "you are at the table from this moment"; an ordinary finish: "the game is over — the table stays" (the score stays in the header); the line-up confirmation card: the heading "Play again?", the subline "2 of 4 confirmed · 0:21", before expiry — "if you do not press within 30 s you stay a watcher"; behind the PIN lock there is no countdown — only "It is your move at the table."; on one's own move a collapsed board does not unfold by itself — the 44 px bar turns accent "your move · 4 min", the person unfolds it.
+- **The table's texts — the lens quorum's decision of 2026-09-18.** The line about the node: "there is no encryption at a table: the node sees the speech, the board and the stickers"; the moment of sitting down: "you are at the table from this moment"; an ordinary finish: "the game is over — the table stays" (the score stays in the header); the line-up confirmation card: the heading "Play again?", the subline "2 of 4 confirmed · 0:07", before expiry — "if you do not press within 10 s you stay a watcher"; behind the PIN lock there is no countdown — only "It is your move at the table."; on one's own move a collapsed board does not unfold by itself — the 44 px bar turns accent "your move · 4 min", the person unfolds it.
 - **Whoever joins does not see what came before.** The board arrives as it stands, the replies only from the moment they sat down (settled 2026-08-26). The same rule as moving an identity: history does not appear out of nowhere.
 - **Talk at a table is public.** Replies go through the same moderation queue as the feed (`00-mechanics_EN.md` §5): strangers sit at a table, and "there are two of us, nobody sees" is not true here. The cost is named plainly: a 2.8 second median per reply is felt more at a table than in the feed. Lines go to checking in parallel, but the pause after refusals counts those still in the queue as possible refusals: five refusals within the hour together with those waiting — new lines do not go until the verdicts (decided 2026-09-14, `xor.ad/docs/chat_EN.md` §8.3).
 - **Age bands — everyone with everyone.** You may join only if you are inside every sitter's band and they are inside yours (`xor.ad/docs/chat_EN.md` §8.2). The same rule as for a pair, applied to all at once.
@@ -74,9 +74,9 @@ A table is a shared board several neighbours sit around. The screen was created 
   undrawn stock (boneyard, deck) and the guessed word. The node sees everything and
   hands over only what is declared open — your own hand and the backs of the others, and this is the only
   place where the answer depends on who is asking.
-- **The line-up for a new game is confirmed — 30 seconds (decided 2026-09-09).**
+- **The line-up for a new game is confirmed — 10 seconds (decided 2026-09-09).**
   Once "play again" is pressed, everyone who was playing and everyone whose
-  application was accepted gets a confirmation: **30 seconds** to say "I am here".
+  application was accepted gets a confirmation: **10 seconds** to say "I am here".
   Whoever does not confirm is not thrown out — they **become a spectator**, and can
   return to the game by applying.
   **A game, a round and a move are different things:** the confirmation is asked
@@ -85,12 +85,12 @@ A table is a shared board several neighbours sit around. The screen was created 
   is a binary answer about a named person — "my opponent is at their screen" —
   exactly the presence indicator the product does not have. In a pair a button
   and a countdown remain, and the other side's confirmation shows as a result:
-  the game started, or it did not. The cost: thirty seconds of silence in a pair
+  the game started, or it did not. The cost: ten seconds of silence in a pair
   read as a freeze.
   **The others see a count without names** — "2 of 4 confirmed" and a countdown. A
   list by name would be the very presence indicator the product has nowhere (see
   above on "when somebody was last online").
-  Thirty seconds are **chosen, not measured**: enough for somebody with the device
+  Ten seconds are **chosen, not measured**: enough for somebody with the device
   in hand, not enough for somebody who put it down — and the second is what needs
   filtering out.
 - **A "congratulate the winner" button (2026-09-09)** — an addressed gesture, not a
