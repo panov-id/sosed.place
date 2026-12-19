@@ -35,6 +35,9 @@ self.addEventListener('fetch', (event) => {
   // config.js: network-first so an environment/target change takes effect
   // without waiting for a new build hash; fall back to cache when offline.
   const url = new URL(event.request.url);
+  // /app/* is the app core, a separate application with its own CSP and its own caching: this worker (scope "/")
+  // must not answer for it, or it would serve the app from the landing's cache.
+  if (url.origin === location.origin && (url.pathname === '/app' || url.pathname.startsWith('/app/'))) return;
   if (url.origin === location.origin && url.pathname === '/config.js') {
     event.respondWith(
       fetch(event.request).then((res) => {
