@@ -53,3 +53,7 @@ legal-manifest.json
 # written out in deploy-landing.sh (INDEXNOW_KEY); when it is rotated, both
 # places change, and that is a decision rather than an accident.
 8f4c1a7e93d6425bb0e2f5c8a1d73096.txt
+
+# the app core, built from panov-id/xor.ad into app/ by deploy/build-app-core.sh (dev; not prod). Broad on purpose:
+# vite names its assets by hash; what the core ships is the core's decision.
+app/*

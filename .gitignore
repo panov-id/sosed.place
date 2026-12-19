@@ -9,3 +9,6 @@ social/out/
 
 # PDF exports of the design sources; the SVGs are the record (owner, 2026-10-09)
 design/*.pdf
+
+# xor.ad checkout of the app core (deploy-dev.yml)
+.core/

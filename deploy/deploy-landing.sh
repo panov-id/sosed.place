@@ -186,6 +186,12 @@ fi
 # After the generator ran, so the language pages carry the same build id.
 find "$STAGE" -name '*.html' -exec sed -i "s/__BUILD__/${BUILD}/g" {} +
 
+# The app core (public xor.ad, checked out to .core by the workflow) goes into the same STAGE under app/, so the
+# prune below keeps it as part of the deploy. Not for prod: the app is dev-only for now; WITH_APP_CORE=1 forces it.
+if [ "$LANDING_ENV" != "prod" ] || [ "${WITH_APP_CORE:-}" = "1" ]; then
+  bash "$ROOT_DIR/deploy/build-app-core.sh" "$STAGE"
+fi
+
 # Before a byte goes up: does the staged copy hold only what we meant to publish?
 # Five of our own check scripts answered 200 on production for months because the
 # landing ships whole and nothing held it against a list. The prune that runs
@@ -273,6 +279,10 @@ fi
 if [ "${SKIP_SECURITY_HEADERS:-}" = "1" ]; then
   echo "SKIP_SECURITY_HEADERS=1 — the policy is left exactly as it is on the zone." >&2
 elif [ -n "${BUNNY_PULL_ZONE_ID:-}" ] && [ -n "${BUNNY_API_KEY:-}" ]; then
+  APP_CSP=""
+  if [ "$LANDING_ENV" != "prod" ] || [ "${WITH_APP_CORE:-}" = "1" ]; then
+    APP_CSP="$(bash "$ROOT_DIR/deploy/app-csp.sh" "$STAGE")"
+  fi
   echo "Building the security headers from the staged copy…"
   # RELAY_REPORT_URL идёт сюда наравне с RELAY_API_URL: политика обязана
   # разрешить тот хост, на который страница шлёт уведомление по ст.16, иначе
@@ -282,7 +292,7 @@ elif [ -n "${BUNNY_PULL_ZONE_ID:-}" ] && [ -n "${BUNNY_API_KEY:-}" ]; then
     RUN_NODE_MOUNT="$STAGE" bash "$ROOT_DIR/deploy/run-node.sh" \
     landing/security-headers.mjs "$STAGE")"
 
-  export HEADERS_JSON
+  export HEADERS_JSON APP_CSP
   # The key through the environment, not argv: an argument is visible in
   # ps to every local account for the life of the call. HEADERS_JSON
   # already travelled this way; the key beside it did not.
@@ -291,7 +301,7 @@ elif [ -n "${BUNNY_PULL_ZONE_ID:-}" ] && [ -n "${BUNNY_API_KEY:-}" ]; then
 import json, os, sys, urllib.error, urllib.request
 
 zone = sys.argv[1]
-key = os.environ["BUNNY_API_KEY"]
+key = os.environ.get("BUNNY_API_KEY", "")
 data = json.loads(os.environ["HEADERS_JSON"])
 headers = data["headers"]
 print("  " + json.dumps(data["counted"]))
@@ -304,6 +314,14 @@ def action(header):
         "ActionParameter3": None,
     }
 
+# Under /app/ the app's own policy applies (the landing's script-src has no 'wasm-unsafe-eval' and its connect-src
+# has only the relay). Bunny: PatternMatchingType 0 = MatchAny, 1 = MatchAll, 2 = MatchNone. APP_CSP is empty when
+# the app is not in this deploy (prod): then the landing rule keeps matching "*" exactly as before.
+APP_CSP = os.environ.get("APP_CSP", "")
+landing_pattern, landing_type = ["*"], 0
+if APP_CSP:
+    landing_pattern, landing_type = ["*/app/*"], 2
+
 # One rule, every header: an edge rule carries extra actions, so six rules per
 # zone would be five more things to forget.
 rule = {
@@ -313,8 +331,30 @@ rule = {
     "Enabled": True,
     "Description": "security headers (managed by deploy-landing.sh)",
     "TriggerMatchingType": 0,
-    "Triggers": [{"Type": 0, "PatternMatches": ["*"], "PatternMatchingType": 0, "Parameter1": ""}],
+    "Triggers": [{"Type": 0, "PatternMatches": landing_pattern, "PatternMatchingType": landing_type, "Parameter1": ""}],
 }
+
+rules = [rule]
+if APP_CSP:
+    # Same headers as the landing, except: the app CSP (+ frame-ancestors for Telegram) instead of the landing's;
+    # no X-Frame-Options (DENY would contradict frame-ancestors); no Reporting-Endpoints (the app CSP has no report-to).
+    app_headers = [{"name": "Content-Security-Policy", "value": APP_CSP}] + [
+        h for h in headers
+        if h["name"] not in ("Content-Security-Policy", "X-Frame-Options", "Reporting-Endpoints")]
+    rules.append({
+        "Guid": None,
+        **action(app_headers[0]),
+        "ExtraActions": [action(h) for h in app_headers[1:]],
+        "Enabled": True,
+        "Description": "app security headers (managed by deploy-landing.sh)",
+        "TriggerMatchingType": 0,
+        "Triggers": [{"Type": 0, "PatternMatches": ["*/app/*"], "PatternMatchingType": 0, "Parameter1": ""}],
+    })
+
+# Dry run: print the bodies, send nothing, no key needed.
+if os.environ.get("EDGE_RULES_DRY_RUN") == "1":
+    print(json.dumps(rules, indent=2))
+    sys.exit(0)
 
 # Replace our own rule rather than adding another: without the Guid every deploy
 # would leave one more copy behind, and the last one to load would win silently.
@@ -328,17 +368,19 @@ def call(method, path, body=None):
         return json.loads(raw) if raw else {}
 
 existing = call("GET", f"/pullzone/{zone}")
-for item in existing.get("EdgeRules", []):
-    if (item.get("Description") or "").startswith("security headers"):
-        rule["Guid"] = item["Guid"]
-        break
-
-try:
-    call("POST", f"/pullzone/{zone}/edgerules/addOrUpdate", rule)
-except urllib.error.HTTPError as error:
-    sys.exit(f"  edge rule refused: {error.code} {error.read()[:300]!r}")
-print(f"  security headers applied to zone {zone}"
-      f" ({'updated' if rule['Guid'] else 'created'}).")
+for item in rules:
+    prefix = item["Description"].split(" (")[0]
+    for found in existing.get("EdgeRules", []):
+        # "app security headers" does not start with "security headers": the two rules never pick each other up.
+        if (found.get("Description") or "").startswith(prefix):
+            item["Guid"] = found["Guid"]
+            break
+    try:
+        call("POST", f"/pullzone/{zone}/edgerules/addOrUpdate", item)
+    except urllib.error.HTTPError as error:
+        sys.exit(f"  edge rule refused: {error.code} {error.read()[:300]!r}")
+    print(f"  {prefix} applied to zone {zone}"
+          f" ({'updated' if item['Guid'] else 'created'}).")
 PYEOF
 else
   echo "BUNNY_PULL_ZONE_ID or BUNNY_API_KEY unset — security headers not applied." >&2

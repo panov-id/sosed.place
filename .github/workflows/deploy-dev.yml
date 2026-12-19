@@ -11,6 +11,12 @@ jobs:
     environment: dev
     steps:
       - uses: actions/checkout@v4
+      # The app core lives in the public xor.ad; deploy/build-app-core.sh builds it into the same stage as app/.
+      - uses: actions/checkout@v4
+        with:
+          repository: panov-id/xor.ad
+          ref: release/1.0.0
+          path: .core
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
